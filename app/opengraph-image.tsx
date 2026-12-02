@@ -1,3 +1,4 @@
+﻿export const runtime = "edge";
 import { ImageResponse } from "next/og";
 export const alt = "ShantanuWorks – Ideas. Engineered for Impact.";
 export const size = { width: 1200, height: 630 };
@@ -15,3 +16,4 @@ export default function OG() {
     size
   );
 }
+

@@ -11,8 +11,8 @@ export default function Navbar() {
         <nav className="nav-links">
           <Link href="/">Home</Link>
           <Link href="/services">Services</Link>
-          <Link href="/process">How We Work</Link>
-          <Link href="/what-we-build">What We Build</Link>
+<Link href="/how-we-work">How We Work</Link>
+<Link href="/products">What We Build</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </nav>

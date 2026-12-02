@@ -13,3 +13,12 @@ export const SITE = {
 };
 export const waLink = (text = "Hello ShantanuWorks, I would like to discuss a project.") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+
+export const SOCIALS = [
+  { name: "LinkedIn", url: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/", bg: "#0a66c2" },
+  { name: "Instagram", url: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/", bg: "#d62976" },
+  { name: "X", url: process.env.NEXT_PUBLIC_X_URL || "https://x.com/", bg: "#1f2937" },
+  { name: "YouTube", url: process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://www.youtube.com/", bg: "#dc2626" },
+  { name: "Facebook", url: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/", bg: "#1877f2" },
+  { name: "GitHub", url: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/", bg: "#6e40c9" },
+];

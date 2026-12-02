@@ -4,3 +4,7 @@ node_modules
 .env.local
 .vercel
 *.tsbuildinfo
+
+share*.txt
+*.zip
+_work/

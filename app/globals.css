@@ -13,11 +13,20 @@ h1,h2,h3 { @apply font-display text-navy tracking-tight; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan2 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed; }
   .btn-primary { @apply btn text-white shadow-glow hover:-translate-y-0.5; background-image: linear-gradient(135deg,#2563EB,#06B6D4); }
   .btn-ghost { @apply btn border border-white/25 text-white hover:bg-white/10; }
+  .btn-violet { @apply btn text-white shadow-glow hover:-translate-y-0.5; background-image: linear-gradient(135deg,#7c3aed,#4f46e5); }
+  .btn-cyan { @apply btn hover:-translate-y-0.5; color: #04202b; background-image: linear-gradient(135deg,#22d3ee,#0ea5e9); }
+  .btn-pink { @apply btn text-white hover:-translate-y-0.5; background-image: linear-gradient(135deg,#ec4899,#be185d); }
+  .btn-amber { @apply btn hover:-translate-y-0.5; color: #2b1a00; background-image: linear-gradient(135deg,#fbbf24,#f59e0b); }
+  .btn-green { @apply btn text-white hover:-translate-y-0.5; background-image: linear-gradient(135deg,#22c55e,#15803d); }
+  .btn-orange { @apply btn text-white hover:-translate-y-0.5; background-image: linear-gradient(135deg,#fb923c,#ea580c); }
+  .btn-teal { @apply btn text-white hover:-translate-y-0.5; background-image: linear-gradient(135deg,#2dd4bf,#0f766e); }
+  .lang-select { @apply rounded-lg border border-white/20 bg-navy px-2 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan2; }
+  .offer-bar { background-image: linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b); color: #fff; }
   .btn-outline { @apply btn border border-slate-300 text-navy hover:bg-white hover:border-brand; }
   .card { @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200; }
   .card-hover { @apply hover:-translate-y-1 hover:shadow-xl hover:border-brand/40; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[.22em] text-brand; }
-  .grad-text { background-image: linear-gradient(90deg,#60a5fa,#22d3ee 55%,#2dd4bf); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-text { background-image: linear-gradient(90deg,#a78bfa,#22d3ee 50%,#f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25; }
   .label { @apply mb-1.5 block text-xs font-semibold text-slate-600; }
   .dark-mesh { background: radial-gradient(60rem 30rem at 85% -10%, rgba(37,99,235,.45), transparent 60%), radial-gradient(40rem 25rem at 0% 100%, rgba(6,182,212,.25), transparent 60%), #0F172A; }
@@ -29,3 +38,37 @@ h1,h2,h3 { @apply font-display text-navy tracking-tight; }
 .prose-sw h2 { @apply mt-8 mb-3 text-2xl font-bold; }
 .prose-sw h3 { @apply mt-6 mb-2 text-xl font-semibold; }
 .prose-sw ul { @apply mb-4 list-disc pl-6; }
+
+/* ---------- Hero carousel visuals ---------- */
+.vis { background: rgba(8,12,28,.75); border: 1px solid rgba(255,255,255,.12); border-radius: 1.25rem; padding: 1.25rem; box-shadow: 0 20px 60px -10px color-mix(in srgb, var(--sc, #7c3aed) 45%, transparent); }
+.vis-bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; }
+.vis-bars i { flex: 1; height: var(--h); border-radius: 8px 8px 3px 3px; background: linear-gradient(var(--sc, #22d3ee), rgba(255,255,255,.15)); transform-origin: bottom; animation: vgrow 2.4s ease-in-out infinite alternate; }
+@keyframes vgrow { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+.car-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; height: 2.75rem; width: 2.75rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid rgba(255,255,255,.2); background: rgba(8,12,28,.6); color: #fff; font-size: 1.4rem; }
+.car-arrow:hover { background: rgba(255,255,255,.15); }
+
+/* ---------- Dark vibrant theme (public pages only; /admin is not wrapped) ---------- */
+.theme-vivid { color: #cbd5e1; background: radial-gradient(40rem 26rem at 8% 0, rgba(124,58,237,.22), transparent 60%), radial-gradient(36rem 24rem at 100% 35%, rgba(6,182,212,.14), transparent 60%), radial-gradient(34rem 24rem at 20% 100%, rgba(236,72,153,.14), transparent 60%), #070b18; }
+.theme-vivid h1, .theme-vivid h2, .theme-vivid h3, .theme-vivid h4, .theme-vivid .text-navy { color: #fff; }
+.theme-vivid .text-slate-500, .theme-vivid .text-slate-600, .theme-vivid .text-slate-700 { color: #aab6cc; }
+.theme-vivid .text-brand, .theme-vivid .eyebrow { color: #a78bfa; }
+.theme-vivid .bg-white, .theme-vivid .bg-mist, .theme-vivid .bg-slate-50, .theme-vivid .bg-slate-100 { background-color: rgba(20,26,54,.7); }
+.theme-vivid .border-slate-200, .theme-vivid .border-slate-300 { border-color: rgba(255,255,255,.12); }
+.theme-vivid .card { background: rgba(20,26,54,.72); border-color: rgba(255,255,255,.1); box-shadow: 0 10px 30px -12px rgba(0,0,0,.6); }
+.theme-vivid .card-hover:hover { border-color: rgba(167,139,250,.6); }
+.theme-vivid .input { background: rgba(8,12,28,.85); border-color: rgba(255,255,255,.18); color: #fff; }
+.theme-vivid .input::placeholder { color: #7b88a6; }
+.theme-vivid .label { color: #b4bfd6; }
+.theme-vivid .btn-outline { color: #fff; border-color: rgba(255,255,255,.25); }
+.theme-vivid .btn-outline:hover { background: rgba(255,255,255,.1); }
+.theme-vivid .dark-mesh { background: radial-gradient(60rem 30rem at 85% -10%, rgba(124,58,237,.5), transparent 60%), radial-gradient(40rem 25rem at 0% 100%, rgba(6,182,212,.3), transparent 60%), radial-gradient(30rem 20rem at 60% 110%, rgba(236,72,153,.25), transparent 60%), #0a0f24; }
+.theme-vivid select option { background: #0a0f24; color: #fff; }
+
+/* ---------- Offer ticker (right to left) and header-logo loading effect ---------- */
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee-wrap:hover .marquee-track, .marquee-wrap:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.sw-fly { animation: swfly 2.4s ease-in-out infinite; }
+@keyframes swfly { 0%,100% { transform: translate(-2px,1px); filter: drop-shadow(0 0 4px rgba(56,189,248,.5)); } 50% { transform: translate(3px,-2px); filter: drop-shadow(0 0 10px rgba(167,139,250,.85)); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } .sw-fly { animation: none; } }
+

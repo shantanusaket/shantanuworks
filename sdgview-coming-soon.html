@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDGVIEW | Coming soon</title><meta name="description" content="SDGVIEW: Research. Insight. Impact. Coming soon.">
+<meta name="theme-color" content="#060b17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23071a2b'/%3E%3Cpath d='M8 32c8-12 40-12 48 0-8 12-40 12-48 0z' fill='none' stroke='%2322c55e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%2338bdf8'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#060b17;--pn:#0e1628;--ln:#1e2b47;--tx:#eaf1ff;--mu:#9fb0cc;color-scheme:dark}
+*{box-sizing:border-box;margin:0}body{min-height:100vh;background:var(--bg);color:var(--tx);font:16px/1.6 ui-rounded,"Segoe UI",system-ui,"Noto Sans Devanagari",sans-serif;overflow-x:hidden;display:grid;place-items:center;padding:24px}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 400px at 15% 10%,#22c55e33,transparent),radial-gradient(500px 400px at 90% 30%,#3b82f633,transparent),radial-gradient(400px 300px at 40% 100%,#ec489922,transparent)}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+main{width:min(760px,100%);text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:36px}
+select{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:999px;padding:9px 12px;font:inherit;min-height:44px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem}.logo svg{width:44px;height:44px}
+.eye{position:relative;width:150px;height:150px;margin:0 auto 18px;display:grid;place-items:center}
+.eye i{position:absolute;inset:0;border-radius:50%;border:2px solid #22c55e;opacity:.6;animation:p 2.8s ease-out infinite}.eye i:nth-child(2){animation-delay:.9s;border-color:#3b82f6}.eye i:nth-child(3){animation-delay:1.8s;border-color:#ec4899}
+@keyframes p{from{transform:scale(.4);opacity:.9}to{transform:scale(1.3);opacity:0}}
+.eye svg{width:90px;height:90px;position:relative}
+.pill{display:inline-block;padding:6px 16px;border-radius:999px;background:linear-gradient(90deg,#22c55e,#3b82f6);color:#04130a;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.08;letter-spacing:-.02em;margin:16px 0 10px}
+h1 span{background:linear-gradient(90deg,#4ade80,#38bdf8,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--mu)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border:0;border-radius:999px;font:700 .95rem/1 inherit;color:#fff;cursor:pointer;min-height:44px;transition:transform .15s}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.6}
+.g{background:linear-gradient(135deg,#22c55e,#15803d)}.b{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}.v{background:linear-gradient(135deg,#7c3aed,#4f46e5)}.a{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#2b1a00}
+form{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:20px;display:grid;gap:12px;text-align:left;margin-top:8px}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem}input{background:#060b17;color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px;font:inherit;min-height:44px}
+input[aria-invalid=true]{border-color:#f43f5e}.er{color:#fb7185;font-size:.82rem;min-height:1em}#st{padding:10px;border-radius:10px;font-weight:600}.ok{background:#14532d;color:#bbf7d0}.bad{background:#4c0519;color:#fecdd3}
+.so{display:flex;gap:10px;justify-content:center;margin-top:26px}.so a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<div class="top"><a class="logo" href="#" aria-label="SDGVIEW"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#071a2b"/><path d="M8 32c8-12 40-12 48 0-8 12-40 12-48 0z" fill="none" stroke="#22c55e" stroke-width="4"/><circle cx="32" cy="32" r="8" fill="#38bdf8"/></svg>SDGVIEW</a>
+<select id="lg" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+<div class="eye" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 64 64"><path d="M6 32c8-14 44-14 52 0-8 14-44 14-52 0z" fill="none" stroke="#22c55e" stroke-width="3"/><circle cx="32" cy="32" r="9" fill="#38bdf8"/><circle cx="32" cy="32" r="3.5" fill="#06101e"/></svg></div>
+<span class="pill" data-i="soon"></span>
+<h1><span data-i="h"></span></h1><p data-i="p"></p>
+<div class="row"><a class="btn g" data-wa target="_blank" rel="noopener" data-i="wa"></a><a class="btn a" href="https://www.shantanuworks.com" data-i="hire"></a></div>
+<form id="f" novalidate><strong data-i="notify"></strong>
+<label><span data-i="fe"></span><input name="email" type="email" autocomplete="email" maxlength="120"><span class="er" data-e></span></label>
+<input name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn v" id="sb" type="submit" data-i="send"></button><div id="st" role="status" aria-live="polite" hidden></div></form>
+<div class="so" id="so"></div>
+<p style="margin-top:22px;font-size:.85rem">© <span id="yr"></span> SDGVIEW · <a href="https://www.shantanuworks.com" style="text-decoration:underline">ShantanuWorks</a></p>
+</main>
+<script>
+/* CONFIG: replace placeholders before deploying */
+const CFG={wa:'918210328847',email:'hello@sdgview.com',api:'' /* optional: endpoint that accepts {email,source,lang} */,
+social:{LinkedIn:['https://www.linkedin.com/','in','#0a66c2'],Instagram:['https://www.instagram.com/','Ig','#d62976'],X:['https://x.com/','X','#1f2937'],YouTube:['https://www.youtube.com/','Yt','#dc2626']}};
+const T={en:{soon:'Coming soon!',h:'Research. Insight. Impact.',p:'SDGVIEW is a new SDG and ESG intelligence platform from the ShantanuWorks ecosystem. The new website is being built. Leave your email and we will tell you when it opens.',wa:'Chat on WhatsApp',hire:'Visit ShantanuWorks',notify:'Get notified at launch',fe:'Your email',send:'Notify me',eE:'Enter a valid email address.',sending:'Sending…',ok:'Thank you. We will write to you at launch.',noApi:'Opening WhatsApp so your request reaches us.',bad:'Could not send. Please use WhatsApp.'},
+hi:{soon:'जल्द आ रहा है!',h:'रिसर्च. इनसाइट. इम्पैक्ट.',p:'SDGVIEW, ShantanuWorks इकोसिस्टम का एक नया SDG और ESG इंटेलिजेंस प्लेटफ़ॉर्म है। नई वेबसाइट तैयार हो रही है। अपना ईमेल दें, खुलते ही हम बताएंगे।',wa:'WhatsApp पर चैट करें',hire:'ShantanuWorks देखें',notify:'लॉन्च पर सूचना पाएं',fe:'आपका ईमेल',send:'मुझे सूचित करें',eE:'सही ईमेल लिखें।',sending:'भेज रहे हैं…',ok:'धन्यवाद। लॉन्च पर हम आपको लिखेंगे।',noApi:'आपका अनुरोध हम तक पहुंचे, इसलिए WhatsApp खुल रहा है।',bad:'भेजा नहीं जा सका। कृपया WhatsApp इस्तेमाल करें।'}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let lang='en';try{lang=localStorage.getItem('sdgl')||'en'}catch(e){}
+const t=k=>(T[lang]||T.en)[k]||T.en[k],wa=m=>'https://wa.me/'+CFG.wa+(m?'?text='+encodeURIComponent(m):'');
+function apply(){document.documentElement.lang=lang;$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#lg').value=lang}
+$('#lg').onchange=e=>{lang=e.target.value;try{localStorage.setItem('sdgl',lang)}catch(x){}apply()};
+$$('[data-wa]').forEach(a=>a.href=wa('Hello, I would like to know when SDGVIEW launches.'));
+$('#so').innerHTML=Object.entries(CFG.social).map(([n,v])=>`<a href="${v[0]}" target="_blank" rel="noopener noreferrer" aria-label="${n}" title="${n}" style="background:${v[2]}">${v[1]}</a>`).join('');
+$('#yr').textContent=new Date().getFullYear();
+const f=$('#f'),st=$('#st'),say=(c,m)=>{st.hidden=false;st.className=c;st.textContent=m};
+f.addEventListener('submit',async ev=>{ev.preventDefault();const em=f.elements.email,v=em.value.trim(),bad=!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+$('[data-e]').textContent=bad?t('eE'):'';em.setAttribute('aria-invalid',bad);if(bad){em.focus();return}
+if(f.elements.company_site.value){say('ok',t('ok'));f.reset();return}
+const sb=$('#sb');sb.disabled=true;say('ok',t('sending'));
+try{if(!CFG.api){say('ok',t('noApi'));window.open(wa('Please notify me when SDGVIEW launches: '+v),'_blank','noopener');return}
+const ac=new AbortController(),to=setTimeout(()=>ac.abort(),10000);
+const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,source:'sdgview-coming-soon',lang}),signal:ac.signal});clearTimeout(to);
+if(!r.ok)throw 0;say('ok',t('ok'));f.reset()}catch(x){say('bad',t('bad'))}finally{setTimeout(()=>sb.disabled=false,10000)}});
+apply();
+</script></body></html>
