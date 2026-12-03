@@ -72,3 +72,8 @@ h1,h2,h3 { @apply font-display text-navy tracking-tight; }
 @keyframes swfly { 0%,100% { transform: translate(-2px,1px); filter: drop-shadow(0 0 4px rgba(56,189,248,.5)); } 50% { transform: translate(3px,-2px); filter: drop-shadow(0 0 10px rgba(167,139,250,.85)); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } .sw-fly { animation: none; } }
 
+/* ---------- Full-width hero animation ---------- */
+:root { --sw-hero-h: min(45.5vw, calc(100svh - 7rem)); }
+@media (max-width: 767px) { :root { --sw-hero-h: 66vw; } }
+.sw-protect { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.sw-protect img, .sw-protect video { -webkit-user-drag: none; }

@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Icon from "@/components/Icon";
-import HeroShowcase from "@/components/HeroShowcase";
 import { T } from "@/lib/i18n";
+import HeroShowcase from "@/components/HeroShowcase";
 
 type Slide = { slug: string; title: string; summary: string; icon: string };
 const GLOW = ["#7c3aed", "#06b6d4", "#ec4899", "#f59e0b", "#22c55e"];
@@ -14,23 +15,25 @@ export default function HeroCarousel({ title, sub, slides }: { title: string; su
   const n = slides.length + 1;
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
+  const [lock, setLock] = useState(false);
+  const [show, setShow] = useState(false);
   const x0 = useRef<number | null>(null);
   const go = (k: number) => setI(((k % n) + n) % n);
 
   useEffect(() => {
-    const f = () => { setI(0); setHold(true); window.setTimeout(() => setHold(false), 9000); };
-    window.addEventListener("sw:hero-play", f);
-    return () => window.removeEventListener("sw:hero-play", f);
+    const f = (e: Event) => { const a = !!(e as CustomEvent<{ active: boolean }>).detail?.active; setShow(a); setLock(a); if (a) setI(0); };
+    window.addEventListener("sw:hero-state", f);
+    return () => window.removeEventListener("sw:hero-state", f);
   }, []);
 
   useEffect(() => {
-    if (hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (hold || lock || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((v) => (v + 1) % n), 6000);
     return () => clearInterval(t);
-  }, [hold, n]);
+  }, [hold, lock, n]);
 
   return (
-    <section className="dark-mesh overflow-hidden" aria-roledescription="carousel" aria-label="ShantanuWorks highlights"
+    <section className="dark-mesh relative overflow-hidden" style={{ minHeight: show ? "var(--sw-hero-h)" : undefined, transition: "min-height .7s ease" }} aria-roledescription="carousel" aria-label="ShantanuWorks highlights"
       onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1); }}
       onTouchStart={(e) => { x0.current = e.touches[0].clientX; }}
@@ -52,7 +55,9 @@ export default function HeroCarousel({ title, sub, slides }: { title: string; su
               </div>
               <div className="relative mx-auto w-full max-w-md">
                 <div className="absolute -inset-6 rounded-[2rem] bg-violet-600/30 blur-3xl" aria-hidden />
-                <HeroShowcase />
+                <div className="relative overflow-hidden rounded-3xl border border-white/15 shadow-glow">
+                  <Image src="/brand/logo-3d.png" alt="ShantanuWorks — Data, AI, Automation, Web Solutions" width={334} height={260} className="h-auto w-full" priority />
+                </div>
               </div>
             </div>
           </div>
@@ -89,6 +94,7 @@ export default function HeroCarousel({ title, sub, slides }: { title: string; su
           ))}
         </div>
       </div>
+      <HeroShowcase />
     </section>
   );
 }

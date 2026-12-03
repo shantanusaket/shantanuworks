@@ -23,7 +23,10 @@ export default function Header() {
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <LogoPlayer />
-            <Link href="/" className="font-display text-lg font-bold tracking-tight text-white" aria-label="ShantanuWorks home">SHANTANU<span style={{ color: "#a78bfa" }}>WORKS</span></Link>
+            <Link href="/" className="leading-tight" aria-label="ShantanuWorks home">
+              <span className="block font-display text-lg font-bold tracking-tight text-white">SHANTANU<span style={{ color: "#a78bfa" }}>WORKS</span></span>
+              <span className="block text-[11px] font-medium tracking-[0.16em] text-slate-300">Dream. Design. Deliver.</span>
+            </Link>
           </div>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {NAV.map(([href, k]) => (
