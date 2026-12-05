@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getSeo, getSettings } from "@/lib/data";
 import { PageHero, Section } from "@/components/ui";
 import ContactForm from "@/components/ContactForm";
+import Link from "next/link";
 import Icon from "@/components/Icon";
 import { SITE, waLink } from "@/lib/site";
 
@@ -15,7 +16,7 @@ export default async function Contact({ searchParams }: { searchParams: { servic
   const preset = typeof searchParams?.service === "string" ? searchParams.service.slice(0, 120) : undefined;
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let’s build something that works." sub="Every project starts with a conversation. Tell us your challenge, opportunity or requirements." />
+      <PageHero eyebrow="Start a Project" title="Let’s build something that works." sub="Every project starts with a conversation. Tell us your challenge, opportunity or requirements." />
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1.3fr_.7fr]">
           <ContactForm preset={preset} />
@@ -35,6 +36,7 @@ export default async function Contact({ searchParams }: { searchParams: { servic
                 {["We review your inquiry.", "We contact you to understand requirements.", "We discuss approaches and solutions.", "We define next steps and project direction."].map((t, i) => (
                   <li key={t} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{i + 1}</span>{t}</li>))}
               </ol>
+              <Link href="/how-we-work" prefetch className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand">See how we work in detail <Icon name="arrow" className="h-4 w-4" /></Link>
             </div>
             <div className="card">
               <h3 className="font-semibold">Secure payments</h3>

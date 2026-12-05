@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/mark.svg" alt="" width={40} height={40} className="h-10 w-10" />
+            <img src="/brand/icon-192.png" alt="" width={40} height={40} className="h-10 w-10 rounded-lg" />
             <span className="font-display text-xl font-bold text-white">SHANTANU<span style={{ color: "#a78bfa" }}>WORKS</span></span>
           </div>
           <p className="mt-2 text-sm font-semibold text-cyan-300">{SITE.descriptor}</p>
