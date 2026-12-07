@@ -77,3 +77,67 @@ h1,h2,h3 { @apply font-display text-navy tracking-tight; }
 @media (max-width: 767px) { :root { --sw-hero-h: 66vw; } }
 .sw-protect { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .sw-protect img, .sw-protect video { -webkit-user-drag: none; }
+
+/* ---------- Birds Animation ---------- */
+
+.sw-bird{
+  position:absolute;
+  color:rgba(255,255,255,.85);
+  font-size:22px;
+  text-shadow:0 0 10px rgba(255,255,255,.4);
+  animation:swFly linear infinite;
+}
+
+.sw-bird-1{
+  top:12%;
+  left:-5%;
+  animation-duration:18s;
+}
+
+.sw-bird-2{
+  top:20%;
+  left:-12%;
+  animation-duration:22s;
+  animation-delay:3s;
+}
+
+.sw-bird-3{
+  top:16%;
+  left:-18%;
+  animation-duration:20s;
+  animation-delay:6s;
+}
+
+.sw-bird-4{
+  top:30%;
+  left:-10%;
+  animation-duration:24s;
+  animation-delay:8s;
+}
+
+.sw-bird-5{
+  top:24%;
+  left:-15%;
+  animation-duration:19s;
+  animation-delay:11s;
+}
+
+@keyframes swFly{
+  0%{
+    transform:translateX(0) translateY(0) scale(.8);
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  90%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateX(120vw) translateY(-80px) scale(1.2);
+    opacity:0;
+  }
+}

@@ -30,7 +30,7 @@ export default function HeroShowcase() {
   const play = useCallback(async (source: string) => {
     if (source === "hover" && !inView()) return;
     const el = ref.current;
-    if (el && el.readyState >= 2) { el.currentTime = 0; void el.play().catch(() => {}); return; }
+    if (el && el.readyState >= 2) { el.currentTime = 0; void el.play().catch(() => { }); return; }
     if (busy.current) return;
     busy.current = true;
     setSize(pick());
@@ -48,7 +48,7 @@ export default function HeroShowcase() {
   useEffect(() => {
     const f = (e: Event) => void play((e as CustomEvent<{ source: string }>).detail?.source || "click");
     window.addEventListener("sw:hero-play", f);
-    try { if (sessionStorage.getItem("sw_play") === "1") { sessionStorage.removeItem("sw_play"); void play("click"); } } catch {}
+    try { if (sessionStorage.getItem("sw_play") === "1") { sessionStorage.removeItem("sw_play"); void play("click"); } } catch { }
     return () => { window.removeEventListener("sw:hero-play", f); if (url.current) URL.revokeObjectURL(url.current); };
   }, [play]);
 
@@ -59,41 +59,115 @@ export default function HeroShowcase() {
     const io = new IntersectionObserver(([e]) => { const v = ref.current; if (v && !e.isIntersecting) v.pause(); }, { threshold: 0.1 });
     if (box.current) io.observe(box.current);
     const vis = () => { const v = ref.current; if (v && document.hidden) v.pause(); };
-    const key = (e: KeyboardEvent) => { if (e.key === "PrintScreen") void navigator.clipboard?.writeText("© ShantanuWorks. Screenshots of this animation are not permitted.").catch(() => {}); };
+    const key = (e: KeyboardEvent) => { if (e.key === "PrintScreen") void navigator.clipboard?.writeText("© ShantanuWorks. Screenshots of this animation are not permitted.").catch(() => { }); };
     document.addEventListener("visibilitychange", vis); window.addEventListener("keyup", key);
     return () => { io.disconnect(); document.removeEventListener("visibilitychange", vis); window.removeEventListener("keyup", key); };
   }, [on]);
 
   const onLoaded = (v: HTMLVideoElement) => {
-    try { if (localStorage.getItem("sw_sound") === "on" && (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive) { v.muted = false; setMuted(false); } } catch {}
-    void v.play().catch(() => { v.muted = true; setMuted(true); void v.play().catch(() => {}); });
+    try { if (localStorage.getItem("sw_sound") === "on" && (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive) { v.muted = false; setMuted(false); } } catch { }
+    void v.play().catch(() => { v.muted = true; setMuted(true); void v.play().catch(() => { }); });
   };
-  const toggle = () => { const nm = !muted; setMuted(nm); setHint(false); try { localStorage.setItem("sw_sound", nm ? "off" : "on"); } catch {} };
+  const toggle = () => { const nm = !muted; setMuted(nm); setHint(false); try { localStorage.setItem("sw_sound", nm ? "off" : "on"); } catch { } };
 
   return (
-    <div ref={box} className="sw-protect relative aspect-[960/436] w-full overflow-hidden rounded-3xl border border-white/15 shadow-glow" style={{ background: "#000515" }}>
+    <div
+      ref={box}
+      className="sw-protect relative aspect-[960/436] w-full overflow-hidden rounded-3xl border border-white/15 shadow-glow"
+      style={{ background: "#000515" }}
+    >
+      <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+        <div className="sw-bird sw-bird-1">🕊</div>
+        <div className="sw-bird sw-bird-2">🕊</div>
+        <div className="sw-bird sw-bird-3">🕊</div>
+        <div className="sw-bird sw-bird-4">🕊</div>
+        <div className="sw-bird sw-bird-5">🕊</div>
+      </div>
+
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${V}/hero-960-last.webp`} alt="ShantanuWorks. Dream, Design, Deliver." width={960} height={436} draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+      <img
+        src={`${V}/hero-960-last.webp`}
+        alt="ShantanuWorks. Dream, Design, Deliver."
+        width={960}
+        height={436}
+        draggable={false}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+
       {on && (
-        <div className="absolute inset-0 transition-opacity duration-500" style={{ opacity: shown ? 1 : 0, background: "#000515" }}>
+        <div
+          className="absolute inset-0 transition-opacity duration-500"
+          style={{ opacity: shown ? 1 : 0, background: "#000515" }}
+        >
           {still ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={`${V}/hero-${size}-last.webp`} alt="" draggable={false} className="h-full w-full object-cover" />
+            <img
+              src={`${V}/hero-${size}-last.webp`}
+              alt=""
+              draggable={false}
+              className="h-full w-full object-cover"
+            />
           ) : (
-            <video ref={ref} src={src || undefined} poster={`${V}/hero-${size}-first.webp`} className="h-full w-full object-cover" muted playsInline preload="auto"
-              disablePictureInPicture disableRemotePlayback controlsList="nodownload noremoteplayback" draggable={false} aria-label="ShantanuWorks logo animation"
-              onContextMenu={(e) => e.preventDefault()} onLoadedData={(e) => onLoaded(e.currentTarget)}
-              onPlay={() => announce(true)} onEnded={() => announce(false)} />
+            <video
+              ref={ref}
+              src={src || undefined}
+              poster={`${V}/hero-${size}-first.webp`}
+              className="h-full w-full object-cover"
+              muted
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              disableRemotePlayback
+              controlsList="nodownload noremoteplayback"
+              draggable={false}
+              aria-label="ShantanuWorks logo animation"
+              onContextMenu={(e) => e.preventDefault()}
+              onLoadedData={(e) => onLoaded(e.currentTarget)}
+              onPlay={() => announce(true)}
+              onEnded={() => announce(false)}
+            />
           )}
-          <div className="absolute inset-0 z-10" onContextMenu={(e) => e.preventDefault()} onDragStart={(e) => e.preventDefault()} />
+
+          <div
+            className="absolute inset-0 z-10"
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+          />
+
           {!still && (
-            <button type="button" onClick={toggle} aria-pressed={!muted} aria-label={muted ? "Turn sound on" : "Turn sound off"}
-              className="absolute right-2.5 top-2.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur transition hover:bg-black/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
-              <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <button
+              type="button"
+              onClick={toggle}
+              aria-pressed={!muted}
+              aria-label={muted ? "Turn sound on" : "Turn sound off"}
+              className="absolute right-2.5 top-2.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur transition hover:bg-black/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-[18px] w-[18px]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
-                {muted ? <path d="m16 9 5 6m0-6-5 6" /> : <><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></>}
+                {muted ? (
+                  <path d="m16 9 5 6m0-6-5 6" />
+                ) : (
+                  <>
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                    <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+                  </>
+                )}
               </svg>
-              {hint && <span className="pointer-events-none absolute inset-0 animate-ping rounded-full border border-white/60" aria-hidden="true" />}
+
+              {hint && (
+                <span
+                  className="pointer-events-none absolute inset-0 animate-ping rounded-full border border-white/60"
+                  aria-hidden="true"
+                />
+              )}
             </button>
           )}
         </div>
