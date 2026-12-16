@@ -45,7 +45,7 @@ export default async function Pay({ params }: { params: Promise<{ token: string 
                 <p className="mt-2 text-xs text-slate-500">UPI ID: <b>{set.upi_id}</b></p>
               </div>
               <hr />
-              <PayConfirm token={params.token} />
+              <PayConfirm token={token} />
             </>) : <p className="text-sm text-slate-600">Payment details are being set up. Please contact us on WhatsApp to complete this payment.</p>}
           </div>
         )}
