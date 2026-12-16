@@ -87,12 +87,21 @@ export default function HeroShowcase() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`${V}/hero-960-last.webp`}
+        
         alt="ShantanuWorks. Dream, Design, Deliver."
         width={960}
         height={436}
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"
       />
+      <div className="absolute inset-0 z-50 flex items-center justify-center">
+  <img
+    src="/brand/guruji.png"
+    alt="AI Guruji"
+    draggable={false}
+    className="h-44 w-44 rounded-full border-4 border-cyan-400 object-cover shadow-[0_0_40px_rgba(34,211,238,.7)]"
+  />
+</div>
 
       {on && (
         <div
@@ -139,7 +148,7 @@ export default function HeroShowcase() {
               onClick={toggle}
               aria-pressed={!muted}
               aria-label={muted ? "Turn sound on" : "Turn sound off"}
-              className="absolute right-2.5 top-2.5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur transition hover:bg-black/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+              className="absolute bottom-4 right-4 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/40 bg-black/60 text-white backdrop-blur-md transition hover:bg-black/80 hover:border-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
             >
               <svg
                 viewBox="0 0 24 24"
