@@ -9,11 +9,11 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Secure Payment", robots: { index: false, follow: false } };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export default async function Pay({ params }: { params: { token: string } }) {
-  if (!UUID.test(params.token)) notFound();
+export default async function Pay({ params }: { params: Promise<{ token: string }> }) { const { token } = await params;
+  if (!UUID.test(token)) notFound();
   const db = adminDb();
   if (!db) notFound();
-  const { data: inv } = await db.from("invoices").select("invoice_no,title,amount,status,due_date,paid_at,clients(name)").eq("token", params.token).maybeSingle();
+  const { data: inv } = await db.from("invoices").select("invoice_no,title,amount,status,due_date,paid_at,clients(name)").eq("token", token).maybeSingle();
   if (!inv || inv.status === "cancelled") notFound();
   const set = await getSettings();
   const amount = Number(inv.amount);

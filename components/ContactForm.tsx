@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
+import Turnstile from "@/components/Turnstile";
+import ContactFallback from "@/components/ContactFallback";
 
 const TYPES = ["Website Development", "Dashboard Development", "Data Management", "Reporting & Visualization", "Business Automation", "AI Solution", "Custom Digital Platform", "Consultation", "Other"];
 const METHODS = ["WhatsApp", "Email", "Phone Call", "Google Meet", "Microsoft Teams"];
@@ -10,6 +12,8 @@ export default function ContactForm({ preset }: { preset?: string }) {
   const [msg, setMsg] = useState("");
   const [wa, setWa] = useState("");
   const [ts, setTs] = useState(0);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY || "";
   useEffect(() => setTs(Date.now()), []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -17,12 +21,13 @@ export default function ContactForm({ preset }: { preset?: string }) {
     setState("sending"); setMsg("");
     const fd = new FormData(e.currentTarget);
     const body = Object.fromEntries(fd.entries());
+    setDraft(body as Record<string, string>);
     try {
       const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, ts, lang: document.documentElement.lang || "en" }) });
       const j = await r.json();
       if (r.ok && j.ok) { setWa(j.wa || ""); setState("done"); }
-      else { setMsg(j.error || "Something went wrong."); setState("error"); }
-    } catch { setMsg("Network error. Please try WhatsApp instead."); setState("error"); }
+      else { setMsg(j.error || "Something went wrong."); setState("error"); window.turnstile?.reset(); }
+    } catch { setMsg("We could not reach the server."); setState("error"); window.turnstile?.reset(); }
   }
 
   if (state === "done")
@@ -54,6 +59,8 @@ export default function ContactForm({ preset }: { preset?: string }) {
       {/* honeypot – real people never see or fill this */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {state === "error" && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{msg}</p>}
+      {state === "error" && <ContactFallback d={draft} />}
+      {siteKey && <Turnstile siteKey={siteKey} />}
       <button className="btn-primary w-full" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Discuss My Project"}</button>
       <p className="text-xs text-slate-500">By submitting you agree to our <a href="/privacy" className="underline">Privacy Policy</a>. Every inquiry receives a personal review.</p>
     </form>

@@ -7,7 +7,7 @@ export type AdminUser = { id: string; email: string };
 
 /** Returns the admin if logged in AND allow-listed, else null. */
 export async function getAdmin(): Promise<AdminUser | null> {
-  const s = sessionDb();
+  const s = await sessionDb();
   if (!s) return null;
   const { data } = await s.auth.getUser(); // validates JWT with Supabase (not just the cookie)
   const user = data?.user;

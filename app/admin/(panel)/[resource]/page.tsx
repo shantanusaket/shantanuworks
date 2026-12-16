@@ -6,9 +6,9 @@ import ResourceManager from "@/components/admin/ResourceManager";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export default async function ResourcePage({ params }: { params: { resource: string } }) {
+export default async function ResourcePage({ params }: { params: Promise<{ resource: string }> }) { const { resource } = await params;
   await requireAdmin();
-  const r = byKey(params.resource);
+  const r = byKey(resource);
   if (!r) notFound();
   const db = adminDb();
   if (!db) return <p className="rounded-xl bg-amber-50 p-4 text-amber-800">Supabase isn’t configured. Add the environment variables (see Guide → Setup).</p>;

@@ -2,12 +2,12 @@
 const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
-  "frame-src 'none'",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -27,11 +27,7 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
-  poweredByHeader: false,
-  // First deploy safety net: remove these two lines once `npm run build` passes cleanly on your machine.
-  typescript: { ignoreBuildErrors: true },
-  eslint: { ignoreDuringBuilds: true },
-  images: { formats: ["image/avif", "image/webp"] },
+  poweredByHeader: false,  images: { unoptimized: true },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },

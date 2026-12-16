@@ -6,6 +6,22 @@ import { sendEmail, rows } from "@/lib/email";
 import { SITE, waLink } from "@/lib/site";
 
 export const runtime = "nodejs";
+
+async function turnstileOk(token: unknown, ip: string) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true; // not configured: rely on honeypot + timing check
+  if (typeof token !== "string" || !token) return false;
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const j = (await r.json()) as { success?: boolean };
+    return j.success === true;
+  } catch { return false; }
+}
 const VALUE: Record<string, number> = { "Website Development": 20000, "Dashboard Development": 15000, "Data Management": 8000, "Reporting & Visualization": 8000, "Business Automation": 12000, "AI Solution": 25000, "Custom Digital Platform": 40000, "Consultation": 3000 };
 
 export async function POST(req: Request) {
@@ -13,7 +29,8 @@ export async function POST(req: Request) {
   let b: any;
   try { b = await req.json(); } catch { return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 }); }
 
-  // Bot traps: honeypot + form must have been open ≥ 3 seconds
+  // Bot traps: Turnstile (if configured), honeypot, and form must have been open ≥ 3 seconds
+  if (!(await turnstileOk(b["cf-turnstile-response"], ipOf(req)))) return NextResponse.json({ ok: false, error: "Please complete the security check and try again." }, { status: 400 });
   if (b.website) return NextResponse.json({ ok: true });
   if (!b.ts || Date.now() - Number(b.ts) < 3000) return NextResponse.json({ ok: false, error: "Please take a moment to review and submit again." }, { status: 400 });
 

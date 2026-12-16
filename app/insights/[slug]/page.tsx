@@ -6,8 +6,8 @@ import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
 export const revalidate = 120;
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const p = await getPost(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = await getPost((await params).slug);
   if (!p) return {};
   return { title: p.title, description: p.excerpt, alternates: { canonical: `/insights/${p.slug}` }, openGraph: { type: "article", title: p.title, description: p.excerpt, publishedTime: p.published_at } };
 }
@@ -20,8 +20,8 @@ function Body({ text }: { text: string }) {
     return <p key={i}>{blk}</p>;
   })}</>);
 }
-export default async function Post({ params }: { params: { slug: string } }) {
-  const p = await getPost(params.slug);
+export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
+  const p = await getPost((await params).slug);
   if (!p) notFound();
   return (
     <>

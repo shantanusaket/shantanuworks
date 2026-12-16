@@ -8,3 +8,14 @@ node_modules
 share*.txt
 *.zip
 _work/
+
+shantanuworks-site-v7/
+cloudflare-docs/
+*.tsbuildinfo
+.open-next
+.wrangler
+.dev.vars
+cloudflare-env.d.ts
+
+out*.txt
+apply-batch*.mjs

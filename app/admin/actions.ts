@@ -15,11 +15,11 @@ type Result = { ok: boolean; message: string };
 
 // ───────── login / logout ─────────
 export async function login(_: any, fd: FormData): Promise<{ error?: string }> {
-  const ip = (headers().get("x-forwarded-for") || "x").split(",")[0];
+  const ip = ((await headers()).get("cf-connecting-ip") || (await headers()).get("x-forwarded-for") || "x").split(",")[0];
   if (limited(`login:${ip}`, 6, 15 * 60_000)) return { error: "Too many attempts. Wait 15 minutes." };
   const email = String(fd.get("email") || "").trim().toLowerCase().slice(0, 200);
   const password = String(fd.get("password") || "").slice(0, 200);
-  const s = sessionDb();
+  const s = await sessionDb();
   if (!s) return { error: "Supabase is not configured (check environment variables)." };
   const { error } = await s.auth.signInWithPassword({ email, password });
   if (error) return { error: "Invalid email or password." };
@@ -27,7 +27,7 @@ export async function login(_: any, fd: FormData): Promise<{ error?: string }> {
   redirect("/admin");
 }
 export async function logout() {
-  const s = sessionDb();
+  const s = await sessionDb();
   if (s) await s.auth.signOut();
   redirect("/admin/login");
 }

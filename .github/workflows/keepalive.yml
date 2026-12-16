@@ -1,0 +1,15 @@
+name: keep-alive
+# Free: pings the site and the Supabase REST API every 3 days so a free project is not paused for inactivity.
+# Repo secrets needed: SITE_URL (https://www.shantanuworks.com), SUPABASE_URL, SUPABASE_ANON_KEY
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping site
+        run: curl -fsS --max-time 30 "${{ secrets.SITE_URL }}/" -o /dev/null
+      - name: Ping Supabase
+        run: curl -fsS --max-time 30 "${{ secrets.SUPABASE_URL }}/rest/v1/services?select=slug&limit=1" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" -o /dev/null

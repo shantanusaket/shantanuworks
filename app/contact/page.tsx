@@ -11,9 +11,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const s = await getSeo("/contact", { title: "Contact & Start a Project | ShantanuWorks", description: "Share your goals and get a clear plan." });
   return { title: { absolute: s.title }, description: s.description, alternates: { canonical: "/contact" } };
 }
-export default async function Contact({ searchParams }: { searchParams: { service?: string } }) {
+export default async function Contact({ searchParams }: { searchParams: Promise<{ service?: string }> }) { const sp = await searchParams;
   const set = await getSettings();
-  const preset = typeof searchParams?.service === "string" ? searchParams.service.slice(0, 120) : undefined;
+  const preset = typeof sp?.service === "string" ? sp.service.slice(0, 120) : undefined;
   return (
     <>
       <PageHero eyebrow="Start a Project" title="Let’s build something that works." sub="Every project starts with a conversation. Tell us your challenge, opportunity or requirements." />
