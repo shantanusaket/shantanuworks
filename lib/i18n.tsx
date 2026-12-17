@@ -10,8 +10,8 @@ const D: Record<string, Record<string, string>> = {
   en: {
     ...L(["Home", "Services", "Products", "How We Work", "About", "Insights", "Contact", "Start a Project", "Explore Services", "Discover SDGVIEW", "Talk to us",
       "Inauguration offer: special launch pricing on your first Dashboard or Website project.", "Claim offer", "Learn more", "Chat on WhatsApp"]),
-    "offer.2": "Free discovery call: share your idea and get a clear plan.", "offer.3": "Festive and seasonal offers: ask us on WhatsApp.",
-    "ch.1": "Morning flock", "ch.2": "Spark", "ch.3": "Bird", "ch.4": "SW forms", "ch.5": "Slogan",
+    "offer.2": "Free discovery call: share your idea and get a clear plan.", "offer.b": "Dashboards, AI assistants, automation, websites and MVPs for growing businesses.", "offer.c": "Message us on WhatsApp to start your project.", "offer.go": "Get started",
+    "nav.work": "Work & Demos", "ch.1": "Morning flock", "ch.2": "Spark", "ch.3": "Bird", "ch.4": "SW forms", "ch.5": "Slogan",
     "hero.kicker": "Technology • Data • AI", "hero.tag": "Technology. Data. AI. Delivered.",
     "footer.tag": "Building systems that transform information into insight, intelligence into action, and ideas into measurable impact.",
   },

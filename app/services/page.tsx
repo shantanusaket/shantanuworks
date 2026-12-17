@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getServices, getSeo } from "@/lib/data";
+import { getSeo } from "@/lib/data";
+import { OFFER } from "@/lib/offer";
 import { PageHero, CtaBand } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
@@ -8,15 +9,15 @@ import { SITE } from "@/lib/site";
 
 export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
-  const s = await getSeo("/services", { title: "Services | ShantanuWorks", description: "Data, AI, automation and digital platforms." });
+  const s = await getSeo("/services", { title: "Services: Dashboards, Analytics, AI, Automation, Websites & MVPs | ShantanuWorks", description: "Dashboard development, data analytics, AI solutions, automation systems, websites and MVP development for growing businesses in India." });
   return { title: { absolute: s.title }, description: s.description, alternates: { canonical: "/services" } };
 }
 
 export default async function Services() {
-  const services = await getServices();
+  const services = OFFER;
   return (
     <>
-      <PageHero eyebrow="Services" title="Digital solutions built around results." sub="Every organization is different, so we focus on solutions — not packages. Tell us the outcome you need and we design the system to deliver it." />
+      <PageHero eyebrow="Services" title="Dashboards, AI, automation, websites and MVPs." sub="Every organization is different, so we focus on solutions — not packages. Tell us the outcome you need and we design the system to deliver it." />
       <div className="wrap space-y-6 py-16">
         {services.map((s, i) => (
           <article key={s.slug} id={s.slug} className="card scroll-mt-24 grid gap-6 md:grid-cols-[1fr_1.2fr]">

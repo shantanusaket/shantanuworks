@@ -8,7 +8,7 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import LogoPlayer from "@/components/LogoPlayer";
 
 // Home is the logo. Contact and Start a Project were the same page, so there is one attractive call to action. "How We Work" lives on that page.
-const NAV = [["/services", "nav.services"], ["/products", "nav.products"], ["/about", "nav.about"], ["/insights", "nav.insights"]] as const;
+const NAV = [["/services", "nav.services"], ["/work", "nav.work"], ["/products", "nav.products"], ["/about", "nav.about"], ["/insights", "nav.insights"]] as const;
 
 export default function Header() {
   const [open, setOpen] = useState(false);

@@ -94,12 +94,12 @@ export default function HeroShowcase() {
         draggable={false}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 z-50 flex items-center justify-center">
+      <div className="pointer-events-none absolute bottom-3 left-3">
   <img
     src="/brand/guruji.png"
     alt="AI Guruji"
     draggable={false}
-    className="h-44 w-44 rounded-full border-4 border-cyan-400 object-cover shadow-[0_0_40px_rgba(34,211,238,.7)]"
+    className="h-14 w-14 rounded-full border-2 border-cyan-400 object-cover shadow-[0_0_14px_rgba(34,211,238,.7)] sm:h-16 sm:w-16"
   />
 </div>
 

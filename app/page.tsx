@@ -1,77 +1,69 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getServices, getSettings, getProduct, getSeo } from "@/lib/data";
-import { INDUSTRIES, WHY, PROCESS } from "@/lib/defaults";
+import { getSeo } from "@/lib/data";
+import { OFFER } from "@/lib/offer";
+import { PROCESS_STEPS, AUDIENCE, REASONS } from "@/lib/home";
 import { Section, CtaBand } from "@/components/ui";
 import Icon from "@/components/Icon";
-import HeroCarousel from "@/components/HeroCarousel";
-import SolutionCard from "@/components/SolutionCard";
-import { SITE } from "@/lib/site";
+import HeroShowcase from "@/components/HeroShowcase";
+import JsonLd from "@/components/JsonLd";
+import { SITE, waLink } from "@/lib/site";
 
 export const revalidate = 60;
+
+const TITLE = "Dashboards, AI Solutions & Automation for Growing Businesses | ShantanuWorks";
+const DESC = "ShantanuWorks builds dashboards, data analytics, AI assistants, automation systems, websites and MVPs for startups, small businesses and NGOs in India. Start with a free conversation.";
+
 export async function generateMetadata(): Promise<Metadata> {
-  const s = await getSeo("/", { title: `${SITE.name} – ${SITE.slogan}`, description: SITE.description });
-  return { title: { absolute: s.title }, description: s.description, robots: s.noindex ? { index: false } : undefined, openGraph: { title: s.title, description: s.description } };
+  const s = await getSeo("/", { title: TITLE, description: DESC });
+  return {
+    title: { absolute: s.title }, description: s.description, alternates: { canonical: "/" },
+    robots: s.noindex ? { index: false } : undefined,
+    openGraph: { type: "website", url: SITE.url, siteName: SITE.name, title: s.title, description: s.description },
+  };
 }
 
-export default async function Home() {
-  const [services, set, product] = await Promise.all([getServices(), getSettings(), getProduct()]);
+export default function Home() {
   return (
     <>
-      <HeroCarousel title={set.hero_title} sub={set.hero_sub} slides={services.slice(0, 4).map((s) => ({ slug: s.slug, title: s.title, summary: s.summary, icon: s.icon }))} />
-
-      <Section eyebrow="Introduction" title="Technology should do more than function.">
-        <div className="grid gap-8 lg:grid-cols-2">
-          <p className="text-lg leading-8 text-slate-600">It should enable better decisions, accelerate execution and create lasting value. ShantanuWorks combines data intelligence, artificial intelligence, modern engineering and strategic thinking to solve complex challenges through practical, scalable digital solutions.</p>
-          <p className="text-lg leading-8 text-slate-600">We believe the most valuable technology is not the most sophisticated. <b className="text-navy">It is the technology that creates measurable outcomes.</b></p>
-        </div>
-      </Section>
-
-      <Section eyebrow="Core capabilities" title="What we build" sub="Four capabilities, one connected system.">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (<SolutionCard key={s.slug} service={s} index={i} />))}
-        </div>
-      </Section>
-
-      <Section dark eyebrow="Featured platform" title={`${product.name} — coming soon`} sub={product.tagline}>
-        <div className="grid items-center gap-10 lg:grid-cols-2">
+           <section className="dark-mesh overflow-hidden">
+        <div className="wrap grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_.85fr]">
           <div>
-            <p className="text-lg leading-8">{product.description}</p>
-            <p className="mt-4 text-sm text-slate-400">The platform demonstrates how structured knowledge, data intelligence, modern design and scalable technology work together — built and operated by ShantanuWorks.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/products" className="btn-violet">About the product</Link>
-              <Link href={`/contact?service=${encodeURIComponent(product.name + " early access")}`} className="btn-amber">Coming soon · Notify me</Link>
+            <p className="eyebrow !text-cyan-300">Digital studio in Purnea, Bihar, India</p>
+            <h1 className="reveal mt-4 text-4xl font-bold !text-white sm:text-5xl">
+              Build Dashboards, AI Solutions &amp; Automation Systems for Growing Businesses
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+              We design and build the dashboards, analytics, AI assistants, automation, websites and first product versions that small and growing organisations actually use, from first idea to a live system.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/contact" className="btn-primary">Start a Project <Icon name="arrow" className="h-4 w-4" /></Link>
+              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost"><Icon name="whatsapp" className="h-4 w-4" /> WhatsApp Now</a>
             </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
+              <li className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-cyan-300" />Free first conversation</li>
+              <li className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-cyan-300" />Written scope and quote before work starts</li>
+              <li className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-cyan-300" />You own the final deliverables once paid</li>
+            </ul>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {product.highlights.map((h: string) => (
-              <li key={h} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white"><Icon name="check" className="h-4 w-4 text-cyan-300" />{h}</li>
-            ))}
-          </ul>
+          <div className="relative mx-auto w-full max-w-xl">
+            <div className="absolute -inset-6 rounded-[2rem] bg-violet-600/30 blur-3xl" aria-hidden />
+            <HeroShowcase />
+          </div>
         </div>
+      </section>
+      <Section dark eyebrow="Proof, honestly" title="See what we have actually built" sub="We list real builds and label each one: live, in development or concept. We do not publish invented clients or results.">
+        <Link href="/work" className="btn-primary">View Work &amp; Demos <Icon name="arrow" className="h-4 w-4" /></Link>
       </Section>
 
-      <Section eyebrow="Why ShantanuWorks" title="Built on four principles">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY.map((w, i) => (
-            <div key={w.t} className="card"><span className="font-display text-3xl font-bold text-brand/30">0{i + 1}</span><h3 className="mt-2 text-lg font-semibold">{w.t}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{w.d}</p></div>
-          ))}
-        </div>
-      </Section>
+      <CtaBand title="Tell us what you want to build." sub="Share your idea in a few lines. You will get a clear next step, not a sales script." primary={["/contact", "Start a Project"]} secondary={[waLink(), "WhatsApp Now"]} />
 
-      <Section eyebrow="Industries" title="Who we support">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {INDUSTRIES.map((x) => (<div key={x.t} className="rounded-2xl border border-slate-200 bg-white p-5"><h3 className="font-semibold">{x.t}</h3><p className="mt-1 text-sm text-slate-600">{x.d}</p></div>))}
-        </div>
-      </Section>
-
-      <Section eyebrow="Our approach" title="Discover → Design → Build → Launch → Evolve">
-        <ol className="grid gap-4 md:grid-cols-5">
-          {PROCESS.map((p, i) => (<li key={p.t} className="card"><span className="text-xs font-bold text-brand">STEP {i + 1}</span><h3 className="mt-1 font-semibold">{p.t}</h3><p className="mt-2 text-sm text-slate-600">{p.d}</p></li>))}
-        </ol>
-      </Section>
-
-      <CtaBand title="Let’s Build What Comes Next." sub="Launching a digital platform, implementing AI, modernising operations or creating a new capability — we’re ready to help." secondary={["/contact", "Contact Us"]} />
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "ProfessionalService", name: SITE.name, url: SITE.url, description: DESC,
+        telephone: SITE.phone, email: SITE.email, areaServed: "IN",
+        address: { "@type": "PostalAddress", addressLocality: "Purnea", addressRegion: "Bihar", addressCountry: "IN" },
+        makesOffer: OFFER.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.summary } })),
+      }} />
     </>
   );
 }

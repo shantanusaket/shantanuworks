@@ -8,9 +8,9 @@ import { T } from "@/lib/i18n";
 const ON = process.env.NEXT_PUBLIC_OFFER_ENABLED !== "0";
 const UNTIL = process.env.NEXT_PUBLIC_OFFER_UNTIL || "";
 const OFFERS = [
-  ["offer.text", "/contact?service=Inauguration%20offer"],
+  ["offer.b", "/services"],
   ["offer.2", "/contact?service=Free%20discovery%20call"],
-  ["offer.3", "/contact"],
+  ["offer.c", "/contact"],
 ] as const;
 
 export default function AnnouncementBar() {
@@ -23,11 +23,11 @@ export default function AnnouncementBar() {
   }, []);
   if (hide) return null;
   const row = (dup: boolean) => (
-    <div className="flex shrink-0" aria-hidden={dup || undefined}>
+    <div className="flex min-w-[100vw] shrink-0 justify-around" aria-hidden={dup || undefined}>
       {OFFERS.map(([k, href]) => (
         <Link key={k} href={href} tabIndex={dup ? -1 : undefined} className="mx-8 inline-flex items-center gap-2 whitespace-nowrap hover:underline">
           <span aria-hidden="true">🎉</span><T k={k} />
-          <span className="rounded-full bg-navy px-3 py-0.5 text-xs font-bold text-white"><T k="offer.btn" /></span>
+          <span className="rounded-full bg-navy px-3 py-0.5 text-xs font-bold text-white"><T k="offer.go" /></span>
         </Link>
       ))}
     </div>
